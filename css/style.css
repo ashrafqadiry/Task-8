@@ -1,0 +1,311 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --white: #ffffff;
+  --ink: #1e2733;
+  --ink-muted: #7a8494;
+  --success: #2e7d4f;
+  --danger: #c0392b;
+
+  /* Soft-UI shadow system: everything reads as depth, not color/borders */
+  --shadow-xs: 0 1px 3px rgba(30, 39, 51, 0.06);
+  --shadow-sm: 0 2px 8px rgba(30, 39, 51, 0.08);
+  --shadow-md: 0 6px 20px rgba(30, 39, 51, 0.1);
+  --shadow-lg: 0 14px 36px rgba(30, 39, 51, 0.14);
+  --shadow-inset: inset 0 1px 2px rgba(30, 39, 51, 0.06);
+  --shadow-focus: 0 0 0 4px rgba(30, 39, 51, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--ink);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  background-color: var(--white);
+  color: var(--ink);
+  padding: 2rem 0;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 2;
+}
+
+.header-icon {
+  background-color: var(--white);
+  box-shadow: var(--shadow-md);
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+
+.app-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin: 0;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+.app-subtitle {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: none;
+  border-radius: 14px;
+  background-color: var(--white);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card-title-custom {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+/* ---------- Form ---------- */
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-control {
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  background-color: var(--white);
+  box-shadow: var(--shadow-inset), var(--shadow-xs);
+}
+
+.form-control:focus {
+  box-shadow: var(--shadow-inset), var(--shadow-focus);
+}
+
+.form-control.is-invalid {
+  box-shadow:
+    var(--shadow-inset),
+    0 0 0 3px rgba(192, 57, 43, 0.15);
+}
+
+.form-control.is-valid {
+  box-shadow:
+    var(--shadow-inset),
+    0 0 0 3px rgba(46, 125, 79, 0.15);
+}
+
+.invalid-feedback {
+  font-size: 0.8rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline-secondary {
+  background-color: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.btn-danger:hover {
+  background-color: var(--danger);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Table ---------- */
+.student-count-badge {
+  background-color: var(--white);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+#studentsTable thead th {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  border: none;
+  padding-bottom: 0.75rem;
+  white-space: nowrap;
+}
+
+#studentsTable tbody td {
+  padding: 0.85rem 0.6rem;
+  border: none;
+  font-size: 0.92rem;
+  vertical-align: middle;
+  background-color: var(--white);
+  box-shadow: 0 1px 0 rgba(30, 39, 51, 0.06);
+}
+
+#studentsTable tbody tr {
+  border-radius: 10px;
+}
+
+#studentsTable tbody tr:hover td {
+  box-shadow:
+    var(--shadow-sm),
+    0 1px 0 rgba(30, 39, 51, 0.06);
+}
+
+.student-name-cell {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.student-email-cell {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+
+.action-btn {
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  background-color: var(--white);
+  box-shadow: var(--shadow-xs);
+}
+
+.edit-btn {
+  color: var(--ink);
+}
+
+.edit-btn:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.delete-btn {
+  color: var(--danger);
+}
+
+.delete-btn:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.row-editing td {
+  box-shadow: var(--shadow-md) !important;
+  border-radius: 10px;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  display: none;
+}
+
+.empty-state-icon {
+  font-size: 2.25rem;
+  color: var(--ink-muted);
+  opacity: 0.4;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  background-color: var(--white);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+}
+
+.toast.text-bg-danger {
+  background-color: var(--white) !important;
+  color: var(--danger) !important;
+}
+
+.toast.text-bg-success {
+  background-color: var(--white) !important;
+  color: var(--success) !important;
+}
+
+.toast .btn-close {
+  filter: none;
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+  border: none;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 767px) {
+  .app-title {
+    font-size: 1.35rem;
+  }
+  .header-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.3rem;
+  }
+  .app-subtitle {
+    font-size: 0.8rem;
+  }
+}
